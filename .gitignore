@@ -1,0 +1,16 @@
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+crash.log
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.env
+.env.local
+*.db
+*.sqlite
+*credentials*
+*secret*
+*password*

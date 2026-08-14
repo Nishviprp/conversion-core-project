@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#f5f5f5"/>
+  
+  <!-- Title -->
+  <text x="600" y="35" font-size="32" font-weight="bold" text-anchor="middle" fill="#232f3e">
+    Phase 3: AWS Infrastructure Architecture
+  </text>
+  <text x="600" y="60" font-size="14" text-anchor="middle" fill="#666">
+    Infrastructure as Code with Terraform
+  </text>
+  
+  <!-- AWS Account Box -->
+  <rect x="30" y="90" width="1140" height="680" fill="white" stroke="#FF9900" stroke-width="3" rx="10"/>
+  <text x="50" y="115" font-size="14" font-weight="bold" fill="#FF9900">AWS Account (906950728797)</text>
+  
+  <!-- VPC Box -->
+  <rect x="50" y="140" width="1100" height="600" fill="#fffbea" stroke="#FF9900" stroke-width="2" stroke-dasharray="5,5" rx="8"/>
+  <text x="70" y="165" font-size="12" font-weight="bold" fill="#FF9900">VPC: 10.50.0.0/16</text>
+  
+  <!-- Public Subnets Section -->
+  <rect x="70" y="180" width="500" height="120" fill="#e8f4f8" stroke="#0073bb" stroke-width="2" rx="6"/>
+  <text x="90" y="200" font-size="12" font-weight="bold" fill="#0073bb">Public Subnets (2 AZs)</text>
+  
+  <!-- NAT Gateways -->
+  <rect x="90" y="210" width="220" height="80" fill="#fff" stroke="#0073bb" stroke-width="1.5" rx="4"/>
+  <text x="105" y="235" font-size="11" font-weight="bold" fill="#0073bb">NAT Gateway 1a</text>
+  <text x="105" y="252" font-size="10" fill="#333">Allows outbound</text>
+  <text x="105" y="267" font-size="10" fill="#333">from private subnets</text>
+  
+  <rect x="320" y="210" width="220" height="80" fill="#fff" stroke="#0073bb" stroke-width="1.5" rx="4"/>
+  <text x="335" y="235" font-size="11" font-weight="bold" fill="#0073bb">NAT Gateway 1b</text>
+  <text x="335" y="252" font-size="10" fill="#333">High Availability</text>
+  <text x="335" y="267" font-size="10" fill="#333">across AZs</text>
+  
+  <!-- Internet Gateway -->
+  <rect x="70" y="320" width="500" height="50" fill="#fff" stroke="#FF9900" stroke-width="2" rx="4"/>
+  <text x="90" y="345" font-size="11" font-weight="bold" fill="#FF9900">Internet Gateway</text>
+  <text x="320" y="345" font-size="10" fill="#666">Route: 0.0.0.0/0</text>
+  
+  <!-- Private Subnets Section -->
+  <rect x="630" y="180" width="500" height="350" fill="#f0f9ff" stroke="#0a8a0a" stroke-width="2" rx="6"/>
+  <text x="650" y="200" font-size="12" font-weight="bold" fill="#0a8a0a">Private Subnets (Secure)</text>
+  
+  <!-- EC2 Instance -->
+  <rect x="650" y="220" width="220" height="140" fill="#fff" stroke="#f58536" stroke-width="2" rx="4"/>
+  <text x="670" y="240" font-size="11" font-weight="bold" fill="#f58536">EC2 Instance</text>
+  <text x="670" y="257" font-size="9" fill="#333">• Amazon Linux 2023</text>
+  <text x="670" y="272" font-size="9" fill="#333">• t3.small (1 vCPU, 2GB)</text>
+  <text x="670" y="287" font-size="9" fill="#333">• Docker + SQL Server</text>
+  <text x="670" y="302" font-size="9" fill="#333">• Private IP (No SSH)</text>
+  <text x="670" y="317" font-size="9" fill="#333">• SSM Access Only</text>
+  <text x="670" y="332" font-size="9" fill="#333">• 60GB EBS (gp3)</text>
+  
+  <!-- Security Group -->
+  <rect x="650" y="370" width="220" height="100" fill="#fff" stroke="#c5221f" stroke-width="1.5" rx="4"/>
+  <text x="670" y="390" font-size="11" font-weight="bold" fill="#c5221f">Security Group: runner-sg</text>
+  <text x="670" y="407" font-size="9" fill="#333">📥 Inbound: None</text>
+  <text x="670" y="422" font-size="9" fill="#333">📤 Outbound: All allowed</text>
+  <text x="670" y="437" font-size="9" fill="#333">✓ SSM Session Manager</text>
+  <text x="670" y="452" font-size="9" fill="#333">✓ No exposed ports</text>
+  
+  <!-- RDS Security Group -->
+  <rect x="900" y="220" width="220" height="100" fill="#fff" stroke="#c5221f" stroke-width="1.5" rx="4"/>
+  <text x="920" y="240" font-size="11" font-weight="bold" fill="#c5221f">Security Group: rds-sg</text>
+  <text x="920" y="257" font-size="9" fill="#333">📥 Inbound: Port 1433</text>
+  <text x="920" y="272" font-size="9" fill="#333">   (from runner-sg only)</text>
+  <text x="920" y="287" font-size="9" fill="#333">📤 Outbound: All allowed</text>
+  <text x="920" y="302" font-size="9" fill="#333">🔒 SQL Server ready</text>
+  
+  <!-- IAM Role -->
+  <rect x="900" y="340" width="220" height="130" fill="#fff" stroke="#232f3e" stroke-width="1.5" rx="4"/>
+  <text x="920" y="360" font-size="11" font-weight="bold" fill="#232f3e">IAM Role</text>
+  <text x="920" y="377" font-size="9" fill="#333">Name: conversion-dev-</text>
+  <text x="920" y="389" font-size="9" fill="#333">ssm-role</text>
+  <text x="920" y="405" font-size="9" fill="#333">✓ Systems Manager</text>
+  <text x="920" y="420" font-size="9" fill="#333">✓ S3 access (runs/*)</text>
+  <text x="920" y="435" font-size="9" fill="#333">✓ Least-privilege</text>
+  <text x="920" y="450" font-size="9" fill="#333">✓ Attached to EC2</text>
+  
+  <!-- S3 Bucket -->
+  <rect x="70" y="490" width="1100" height="100" fill="#fff" stroke="#569A31" stroke-width="2" rx="6"/>
+  <text x="90" y="515" font-size="12" font-weight="bold" fill="#569A31">S3 Bucket: Artifacts Storage</text>
+  <text x="90" y="535" font-size="10" fill="#333">📦 conversion-core-dev-906950728797-artifacts</text>
+  <text x="90" y="555" font-size="10" fill="#333">• Pipeline outputs (CSV, JSON)  • Auto-cleanup after 30 days  • Versioning disabled (cost)</text>
+  <text x="90" y="575" font-size="10" fill="#333">• Least-privilege IAM policy  • Encrypted at rest</text>
+  
+  <!-- Deployment Info Box -->
+  <rect x="70" y="610" width="1100" height="80" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="6"/>
+  <text x="90" y="635" font-size="12" font-weight="bold" fill="#2e7d32">✅ Deployment Complete</text>
+  <text x="90" y="655" font-size="10" fill="#333">Resources: 29 created  |  Deployment Time: ~10 minutes  |  Cost: ~$35/month  |  State: Terraform (Local)</text>
+  <text x="90" y="675" font-size="10" fill="#333">Access: SSM Session Manager (no SSH keys)  |  Availability Zones: 2 (us-east-1a, us-east-1b)  |  High Availability: ✓</text>
+  
+  <!-- Legend -->
+  <text x="70" y="730" font-size="10" font-weight="bold" fill="#333">Key Features:</text>
+  <text x="70" y="750" font-size="9" fill="#333">🔒 Secure (Private subnets)  |  🔄 Repeatable (Terraform IaC)  |  📈 Scalable (Modular design)  |  💰 Cost-Controlled (Billing alerts)  |  🔐 Audited (SSM logging)</text>
+</svg>
