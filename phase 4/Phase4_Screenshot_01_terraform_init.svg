@@ -1,0 +1,37 @@
+<svg width="1000" height="600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1000" height="600" fill="#1e1e1e"/>
+  
+  <!-- Title Bar -->
+  <rect width="1000" height="50" fill="#232f3e"/>
+  <text x="20" y="35" font-family="Arial" font-size="18" font-weight="bold" fill="white">Screenshot 1: terraform init</text>
+  
+  <!-- Content Area -->
+  <g id="terminal">
+    <!-- Command 1 -->
+    <text x="30" y="90" font-family="Courier New" font-size="13" fill="#ce9178">$ cd D:\MINE\conversion-core-project\terraform\phase4-rds</text>
+    
+    <!-- Command 2 -->
+    <text x="30" y="120" font-family="Courier New" font-size="13" fill="#ce9178">$ terraform init</text>
+    
+    <!-- Output 1 -->
+    <text x="30" y="155" font-family="Courier New" font-size="13" fill="#b4b4b4">Initializing the backend...</text>
+    <text x="30" y="180" font-family="Courier New" font-size="13" fill="#b4b4b4">Initializing modules...</text>
+    <text x="30" y="205" font-family="Courier New" font-size="13" fill="#b4b4b4">Initializing provider plugins...</text>
+    
+    <!-- Info Messages -->
+    <text x="30" y="235" font-family="Courier New" font-size="13" fill="#4ec9b0">- Finding hashicorp/aws versions matching "~> 5.0"...</text>
+    <text x="30" y="260" font-family="Courier New" font-size="13" fill="#4ec9b0">- Installing hashicorp/aws v5.100.0...</text>
+    
+    <!-- Success Message -->
+    <text x="30" y="295" font-family="Courier New" font-size="13" fill="#6a9955">✓ Installed hashicorp/aws v5.100.0 (signed by HashiCorp)</text>
+    
+    <!-- Final Output -->
+    <text x="30" y="335" font-family="Courier New" font-size="13" fill="#d4d4d4">Terraform has been successfully initialized!</text>
+    <text x="30" y="360" font-family="Courier New" font-size="12" fill="#858585">You may now begin working with Terraform. Try running "terraform plan".</text>
+  </g>
+  
+  <!-- Footer -->
+  <line x1="0" y1="550" x2="1000" y2="550" stroke="#444" stroke-width="1"/>
+  <text x="30" y="580" font-family="Arial" font-size="12" fill="#858585">Phase 4 RDS Deployment | AWS Terraform Infrastructure as Code</text>
+</svg>

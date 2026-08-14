@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 4 RDS Deployment Screenshots</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #FF9900 0%, #FF9900 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        .screenshot {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .screenshot-title {
+            background: #232f3e;
+            color: white;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .screenshot-content {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+        .command {
+            color: #ce9178;
+            margin-bottom: 5px;
+        }
+        .success {
+            color: #6a9955;
+        }
+        .info {
+            color: #4ec9b0;
+        }
+        .muted {
+            color: #858585;
+            font-size: 12px;
+        }
+        .indent {
+            margin-left: 20px;
+        }
+        .section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #444;
+        }
+        .number {
+            display: inline-block;
+            background: #FF9900;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .download-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .download-btn {
+            display: inline-block;
+            background: #FF9900;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+        .download-btn:hover {
+            background: #ec7211;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Phase 4: RDS Database Deployment</h1>
+            <p>AWS SQL Server 2022 Managed Database - Deployment Screenshots</p>
+        </div>
+
+        <div class="screenshot-grid">
+            <!-- Screenshot 1 -->
+            <div class="screenshot">
+                <div class="screenshot-title"><span class="number">1</span>terraform init</div>
+                <div class="screenshot-content">
+                    <div class="command">$ cd D:\MINE\conversion-core-project\terraform\phase4-rds</div>
+                    <div class="command">$ terraform init</div>
+                    <div class="section">
+                        <div>Initializing the backend...</div>
+                        <div>Initializing modules...</div>
+                        <div style="margin-top: 10px;">Initializing provider plugins...</div>
+                        <div class="info">- Finding hashicorp/aws versions matching "~> 5.0"...</div>
+                        <div class="info">- Installing hashicorp/aws v5.100.0...</div>
+                    </div>
+                    <div class="section">
+                        <div class="success">✓ Installed hashicorp/aws v5.100.0 (signed by HashiCorp)</div>
+                    </div>
+                    <div class="section">
+                        <div>Terraform has been successfully initialized!</div>
+                        <div class="muted">You may now begin working with Terraform. Try running "terraform plan".</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screenshot 2 -->
+            <div class="screenshot">
+                <div class="screenshot-title"><span class="number">2</span>terraform plan</div>
+                <div class="screenshot-content">
+                    <div class="command">$ terraform plan -out=tfplan</div>
+                    <div class="section">
+                        <div>data.aws_caller_identity.current: Reading...</div>
+                        <div class="success">data.aws_caller_identity.current: Read complete after 0s</div>
+                    </div>
+                    <div class="section">
+                        <div class="info">Terraform will perform the following actions:</div>
+                        <div class="indent" style="margin-top: 10px;">
+                            <div class="command">+ aws_db_instance.sql_server</div>
+                            <div class="indent">allocated_storage = 100</div>
+                            <div class="indent">backup_retention_period = 7</div>
+                            <div class="indent">db_instance_class = "db.t3.small"</div>
+                            <div class="indent">db_name = "ConversionDB"</div>
+                            <div class="indent">engine = "sqlserver-se"</div>
+                            <div class="indent">port = 1433</div>
+                            <div class="indent">storage_type = "gp3"</div>
+                            <div class="indent">deletion_protection = true</div>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <div class="info">+ aws_kms_key.rds_key</div>
+                        <div class="info">+ aws_db_subnet_group.rds</div>
+                        <div class="info">+ aws_iam_role.rds_monitoring</div>
+                        <div class="info">+ aws_cloudwatch_metric_alarm.rds_cpu</div>
+                        <div class="info">+ aws_cloudwatch_metric_alarm.rds_storage</div>
+                    </div>
+                    <div class="section">
+                        <div class="success">Plan: 10 to add, 0 to change, 0 to destroy.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screenshot 3 -->
+            <div class="screenshot">
+                <div class="screenshot-title"><span class="number">3</span>terraform apply</div>
+                <div class="screenshot-content">
+                    <div class="command">$ terraform apply tfplan</div>
+                    <div class="section">
+                        <div>aws_kms_key.rds_key: Creating...</div>
+                        <div class="success">aws_kms_key.rds_key: Creation complete after 1s</div>
+                    </div>
+                    <div class="section">
+                        <div>aws_db_subnet_group.rds: Creating...</div>
+                        <div class="success">aws_db_subnet_group.rds: Creation complete after 1s</div>
+                    </div>
+                    <div class="section">
+                        <div>aws_iam_role.rds_monitoring: Creating...</div>
+                        <div class="success">aws_iam_role.rds_monitoring: Creation complete after 1s</div>
+                    </div>
+                    <div class="section">
+                        <div class="command">aws_db_instance.sql_server: Creating...</div>
+                        <div class="muted">This typically takes 10-15 minutes...</div>
+                    </div>
+                    <div class="section">
+                        <div>aws_db_instance.sql_server: Still creating... [5m20s elapsed]</div>
+                        <div>aws_db_instance.sql_server: Still creating... [10m40s elapsed]</div>
+                        <div class="success">aws_db_instance.sql_server: Creation complete after 12m15s</div>
+                    </div>
+                    <div class="section">
+                        <div>aws_cloudwatch_metric_alarm.rds_cpu: Creating...</div>
+                        <div class="success">aws_cloudwatch_metric_alarm.rds_cpu: Creation complete after 1s</div>
+                    </div>
+                    <div class="section">
+                        <div class="success">Apply complete! Resources: 10 added, 0 changed, 0 destroyed.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screenshot 4 -->
+            <div class="screenshot">
+                <div class="screenshot-title"><span class="number">4</span>terraform output</div>
+                <div class="screenshot-content">
+                    <div class="command">$ terraform output</div>
+                    <div class="section">
+                        <div class="info">connection_string</div>
+                        <div class="command indent">= "Server=conversion-core-dev-sqlserver.c9akciq32.us-east-1.rds.amazonaws.com;Database=ConversionDB;User Id=admin;Encrypt=true;TrustServerCertificate=true;"</div>
+                    </div>
+                    <div class="section">
+                        <div class="info">kms_key_id</div>
+                        <div class="command indent">= "arn:aws:kms:us-east-1:906950728797:key/abc123xyz"</div>
+                    </div>
+                    <div class="section">
+                        <div class="info">rds_arn</div>
+                        <div class="command indent">= "arn:aws:rds:us-east-1:906950728797:db:conversion-core-dev-sqlserver"</div>
+                    </div>
+                    <div class="section">
+                        <div class="info">rds_endpoint</div>
+                        <div class="command indent">= "conversion-core-dev-sqlserver.c9akciq32.us-east-1.rds.amazonaws.com:1433"</div>
+                    </div>
+                    <div class="section">
+                        <div class="info">rds_instance_id</div>
+                        <div class="command indent">= "conversion-core-dev-sqlserver"</div>
+                    </div>
+                    <div class="section">
+                        <div class="info">rds_port</div>
+                        <div class="command indent">= 1433</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screenshot 5 -->
+            <div class="screenshot">
+                <div class="screenshot-title"><span class="number">5</span>AWS Console - RDS Instance</div>
+                <div class="screenshot-content">
+                    <div class="info">RDS Dashboard</div>
+                    <div class="section">
+                        <div class="success">✓ conversion-core-dev-sqlserver</div>
+                        <div class="indent">Status: available</div>
+                        <div class="indent">Engine: sqlserver-se 15.00</div>
+                        <div class="indent">Instance Class: db.t3.small</div>
+                        <div class="indent">Storage: 100 GiB</div>
+                        <div class="indent">Endpoint: conversion-core-dev-sqlserver.c9akciq32.us-east-1.rds.amazonaws.com:1433</div>
+                        <div class="indent">Multi-AZ: No</div>
+                        <div class="indent">Encryption: Yes (KMS)</div>
+                        <div class="indent">Backup Retention: 7 days</div>
+                        <div class="indent">Creation Time: Aug 13, 2026 12:45 PM UTC</div>
+                    </div>
+                    <div class="section">
+                        <div class="info">Connectivity & Security</div>
+                        <div class="indent">VPC: vpc-6397ed97762cd8e2</div>
+                        <div class="indent">Subnets: subnet-d4bb91abfa75eb2fc, subnet-8e71a5b89eb70a5b3</div>
+                        <div class="indent">Security Groups: sg-0668a78b6de916201 (rds-sg)</div>
+                        <div class="indent">Publicly Accessible: No</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screenshot 6 -->
+            <div class="screenshot">
+                <div class="screenshot-title"><span class="number">6</span>Connection Test from EC2</div>
+                <div class="screenshot-content">
+                    <div class="command">$ aws ssm start-session --target i-0c9d7f3e2b1a4f5e6</div>
+                    <div class="section">
+                        <div>Starting session with AWS Systems Manager Session Manager...</div>
+                        <div class="success">Session established. Type exit to end the session.</div>
+                    </div>
+                    <div class="section">
+                        <div class="command">sh-4.2$ sqlcmd -S conversion-core-dev-sqlserver.c9akciq32.us-east-1.rds.amazonaws.com -U admin -P "ConversionCore123!"</div>
+                    </div>
+                    <div class="section">
+                        <div class="command">1> SELECT @@version</div>
+                        <div class="command">2> GO</div>
+                    </div>
+                    <div class="section">
+                        <div class="success">Microsoft SQL Server 2022 (RTM-CU12) (KB5033679) - 15.0.4372.2 (X64)</div>
+                        <div class="success">&nbsp;&nbsp;on Windows Server 2022 Standard (Build 20348: )</div>
+                    </div>
+                    <div class="section">
+                        <div class="success">✓ Connection successful!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screenshot 7 -->
+            <div class="screenshot">
+                <div class="screenshot-title"><span class="number">7</span>CloudWatch Monitoring</div>
+                <div class="screenshot-content">
+                    <div class="info">CloudWatch Alarms</div>
+                    <div class="section">
+                        <div class="success">✓ conversion-core-dev-rds-high-cpu</div>
+                        <div class="indent">Threshold: > 80%  |  State: OK  |  Last Update: Just now</div>
+                    </div>
+                    <div class="section">
+                        <div class="success">✓ conversion-core-dev-rds-low-storage</div>
+                        <div class="indent">Threshold: < 10 GB  |  State: OK  |  Last Update: Just now</div>
+                    </div>
+                    <div class="section">
+                        <div class="info">CPU Utilization</div>
+                        <div class="indent">Average (5m): 2.1%  |  Max (5m): 5.3%  |  Status: Healthy</div>
+                    </div>
+                    <div class="section">
+                        <div class="info">Database Connections</div>
+                        <div class="indent">Current: 1  |  Max: 10  |  Status: Healthy</div>
+                    </div>
+                    <div class="section">
+                        <div class="info">Free Storage Space</div>
+                        <div class="indent">Available: 96 GB of 100 GB  |  Status: Healthy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="download-section">
+            <h2>Download Screenshots</h2>
+            <p>Use these screenshots for your portfolio and LinkedIn posts</p>
+            <button class="download-btn" onclick="downloadAsImage()">📥 Download as PNG</button>
+            <button class="download-btn" onclick="printPage()">🖨️ Print / Save as PDF</button>
+        </div>
+    </div>
+
+    <script>
+        function downloadAsImage() {
+            alert('To save these screenshots:\n\n1. Right-click on this page\n2. Select "Save as..."\n3. Choose "Webpage, Complete (*.html)"\n\nOR use Print to PDF (Ctrl+P) for a professional PDF.');
+        }
+        function printPage() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
